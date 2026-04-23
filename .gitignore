@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+chroma_db/
+venv/
+.venv/
+env/
+.env/
+node_modules/
+.DS_Store
