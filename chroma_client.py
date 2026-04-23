@@ -5,7 +5,7 @@ import chromadb
 class ChromaManager:
     def __init__(self):
         # Conecta a um banco local persistente na pasta 'chroma_db'
-        self.client = chromadb.PersistentClient(path="./chroma_db")
+        self.client = chromadb.PersistentClient(path=os.environ.get("CHROMA_DB_PATH", "./chroma_db"))
         self.collection_name = "multimodal-rag-index"
         self.collection = None
         self.cache_name = "semantic-cache"
