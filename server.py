@@ -198,6 +198,17 @@ async def power_automate_message(request: Request, payload: MessageRequest):
         print(f"[Erro API] {str(e)}")
         raise HTTPException(status_code=500, detail="Erro interno ao processar sua solicitação.")
 
+@app.get("/")
+async def root():
+    return {
+        "message": "Servidor RAG Teams (Power Automate) ativo!",
+        "endpoints": {
+            "health": "/health",
+            "docs": "/docs",
+            "api": "/api/power_automate/message (POST)"
+        }
+    }
+
 @app.get("/health")
 async def health():
     return {"status": "ok", "service": "RAG Power Automate Integration"}
